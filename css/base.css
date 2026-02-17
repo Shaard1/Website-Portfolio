@@ -1,0 +1,103 @@
+:root {
+    --accent: #ffffff;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    overflow: hidden;
+    background: black;
+    scroll-behavior: smooth;
+}
+
+/* HIDDEN */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fade-in {
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+/* SECTION DEFAULT */
+.section {
+    width: 100%;
+    padding: clamp(70px, 8vw, 140px)
+             clamp(16px, 5vw, 80px);
+    text-align: center;
+    scroll-margin-top: clamp(70px, 10vw, 120px);
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+#footer {
+    position: relative;
+    background: #0b0b0f;
+    padding: 60px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    overflow: hidden;
+}
+
+#footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+/* Make sure content stays above overlays */
+.footer-container {
+    position: relative;
+    z-index: 2;
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+.footer-main {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px rgba(255,255,255,0.1);
+}
+
+.footer-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    font-family: monospace;
+}
+

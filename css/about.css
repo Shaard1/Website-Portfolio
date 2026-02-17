@@ -1,0 +1,218 @@
+/* =========================
+   ABOUT SECTION
+========================= */
+
+#about {
+    scroll-margin-top: 5px;
+
+    position: relative;
+    min-height: 100vh;
+    color: white;
+
+    /* KEEP YOUR IMAGE */
+    background-image: url("Photo 1 without edit.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 140px 8% 100px;
+}
+
+/* Dark overlay */
+#about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.562);
+    z-index: 0;
+}
+
+/* Subtle animated dev grid */
+#about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 70px 70px;
+    animation: gridDrift 25s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gridDrift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 70px 70px, 70px 70px; }
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+#about .about-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Title */
+#about h2 {
+    font-family: 'Archivo Black', sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    font-size: 42px;
+    text-align: center;
+}
+
+/* Layout */
+.about-wrapper {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Left text */
+.about-left p {
+    font-size: 20px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.95);
+}
+
+/* =========================
+   RIGHT INFO CARDS
+========================= */
+
+.about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-card {
+    background: rgba(20,20,25,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 22px;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.about-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.about-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    margin-bottom: 4px;
+}
+
+.about-value {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.about-card.active .about-value {
+    color: var(--accent);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+    .about-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-left p {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .about-right {
+        align-items: center;
+    }
+
+    .about-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+/* =========================
+   BOOT SEQUENCE
+========================= */
+
+.boot-sequence {
+    font-family: monospace;
+    font-size: 13px;
+    opacity: 0.6;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.boot-line {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--accent);
+    animation: typing 2s steps(30, end), blink 0.8s infinite;
+}
+
+.boot-line:nth-child(2) {
+    animation-delay: 2s;
+}
+
+.boot-line:nth-child(3) {
+    animation-delay: 4s;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+/* =========================
+   STAT COUNTERS
+========================= */
+
+.about-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    text-align: left;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+}
+
+.stat-label {
+    font-size: 12px;
+    opacity: 0.5;
+}

@@ -1,0 +1,246 @@
+/* =========================
+   PROJECTS SECTION
+========================= */
+
+#projects {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* =========================
+   BACKGROUND VIDEO
+========================= */
+
+.bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -4;
+
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* Dark overlay */
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.80);
+    z-index: -3;
+}
+
+/* =========================
+   ANIMATED DEV GRID
+========================= */
+
+#projects::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+    background-size: 60px 60px;
+    animation: gridDrift 60s linear infinite;
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* Smooth slow drift */
+@keyframes gridDrift {
+    from { background-position: 0 0; }
+    to { background-position: 60px 60px; }
+}
+
+/* =========================
+   SUBTLE NOISE TEXTURE
+========================= */
+
+#projects::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =========================
+   CONTENT WRAPPER
+========================= */
+
+#projects .section-content {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    padding: 80px clamp(20px, 5vw, 60px);
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+#projects h2 {
+    font-family: 'Archivo Black', sans-serif;
+    text-align: center;
+    font-size: clamp(30px, 6vw, 52px);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+#projects h2::after {
+    content: "// Selected Work";
+    display: block;
+    font-family: 'Inter', monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    margin-top: 10px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.projects-grid {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+/* =========================
+   PROJECT CARD
+========================= */
+
+.project-card {
+    position: relative;
+    background: rgba(15, 15, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent),
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.1),
+        0 15px 40px rgba(0,0,0,0.6);
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+/* =========================
+   CARD TEXT
+========================= */
+
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    font-size: 14px;
+    opacity: 0.85;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   TECH STACK
+========================= */
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tech-stack span {
+    font-size: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    opacity: 0.8;
+    transition: 0.3s ease;
+}
+
+.tech-stack span:hover {
+    background: var(--accent);
+    color: black;
+}
+
+/* =========================
+   PROJECT LINK
+========================= */
+
+.project-link {
+    text-decoration: none;
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.project-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 1px;
+    left: 0;
+    bottom: -3px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.project-link:hover::after {
+    width: 100%;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+    #projects .section-content {
+        padding: 60px 20px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
