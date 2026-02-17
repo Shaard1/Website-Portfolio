@@ -1,5 +1,6 @@
 :root {
     --accent: #ffa600;
+    --glass: rgba(10, 10, 15, 0.75);
 }
 
 /* ========================= NAVBAR ========================= */
@@ -9,20 +10,20 @@
     top: 0;
     left: 0;
 
-    padding: clamp(12px, 4vw, 25px)
+    padding: clamp(14px, 3vw, 24px)
              clamp(20px, 6vw, 80px);
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    background: rgba(10, 10, 15, 0.75);
+    background: var(--glass);
     border-bottom: 1px solid rgba(255,255,255,0.06);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
 
     z-index: 1000;
 
-    font-family: 'Archivo Black', sans-serif; /* KEEPING YOUR FONT */
+    font-family: 'Archivo Black', sans-serif;
     color: white;
     letter-spacing: 1px;
 }
@@ -32,6 +33,7 @@
     font-size: clamp(18px, 2vw, 24px);
     text-transform: uppercase;
     letter-spacing: 2px;
+    white-space: nowrap;
 }
 
 .logo span {
@@ -42,36 +44,36 @@
 #navbar ul {
     list-style: none;
     display: flex;
-    gap: clamp(16px, 4vw, 40px);
+    align-items: center;
+    gap: clamp(18px, 4vw, 42px);
 }
 
 #navbar a {
     text-decoration: none;
     color: rgba(255,255,255,0.75);
-    font-size: clamp(14px, 1.4vw, 18px);
+    font-size: clamp(14px, 1.3vw, 17px);
     position: relative;
     display: inline-block;
-
     transition: all 0.3s ease;
 }
 
-/* slash dev aesthetic */
+/* Slash dev aesthetic */
 #navbar a::before {
     content: "/";
     color: var(--accent);
     margin-right: 4px;
-    opacity: 0.7;
+    opacity: 0.8;
 }
 
-/* hover */
+/* Hover glow */
 #navbar a:hover {
     color: white;
     text-shadow:
         0 0 6px var(--accent),
-        0 0 16px var(--accent);
+        0 0 18px var(--accent);
 }
 
-/* underline animation */
+/* Underline animation */
 #navbar a::after {
     content: "";
     position: absolute;
@@ -93,9 +95,10 @@
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    font-family: 'Inter', sans-serif; /* cleaner contrast */
-    color: rgba(255,255,255,0.6);
+    font-family: 'Inter', sans-serif;
+    color: rgba(255,255,255,0.65);
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .status-dot {
@@ -103,5 +106,76 @@
     height: 8px;
     background: #00ff66;
     border-radius: 50%;
-    box-shadow: 0 0 10px #00ff66;
+    box-shadow: 0 0 8px #00ff66;
+}
+
+/* Subtle pulse animation */
+.status-dot {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 6px #00ff66; }
+    50%  { box-shadow: 0 0 16px #00ff66; }
+    100% { box-shadow: 0 0 6px #00ff66; }
+}
+
+/* =========================
+   MOBILE NAVBAR
+========================= */
+
+@media (max-width: 768px) {
+
+    #navbar {
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Row 1 */
+    .logo {
+        font-size: 18px;
+    }
+
+    .status {
+        margin-left: auto; /* pushes BUILDING to right */
+        font-size: 11px;
+        opacity: 0.8;
+    }
+
+    /* Row 2 */
+    #navbar ul {
+        width: 100%;
+        justify-content: space-around;
+        gap: 12px;
+        margin-top: 6px;
+    }
+
+    #navbar a {
+        font-size: 13px;
+    }
+}
+
+/* =========================
+   SMALL PHONES (414px and below)
+========================= */
+
+@media (max-width: 480px) {
+
+    #navbar {
+        padding: 14px 16px;
+    }
+
+    #navbar ul {
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    #navbar a {
+        font-size: 12px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
 }
